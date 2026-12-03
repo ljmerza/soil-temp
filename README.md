@@ -43,3 +43,14 @@ Each entity exposes the source `observation_date`, `fetched_at` timestamp, `api_
 
 - API credentials are the public demo `app_id`/`app_key` from ClearAPI's documentation, hardcoded in `const.py`. Swap them in the source if you have your own.
 - One config entry per home location; HA's configured `latitude`/`longitude` is read fresh on every poll, so moving your HA home location is reflected on the next refresh without a reload.
+
+## Development
+
+CI runs hassfest, the HACS validation and Ruff on every push and PR. There are no tests yet.
+
+### Releasing
+
+1. Bump `version` in `custom_components/soil_temp/manifest.json` and commit it.
+2. Tag that commit with a `v` and push the tag, e.g. `git tag v0.2.1 && git push origin v0.2.1`.
+
+The release workflow fails if the tag doesn't match the manifest version, otherwise it creates the GitHub release with generated notes. HACS installs from the tag's source so there's no zip asset.

@@ -1,13 +1,13 @@
 {
   "domain": "soil_temp",
   "name": "Soil Temp (ClearAPI)",
-  "version": "0.2.0",
-  "config_flow": true,
   "codeowners": ["@ljmerza"],
+  "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/ljmerza/soil-temp",
-  "issue_tracker": "https://github.com/ljmerza/soil-temp/issues",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "requirements": []
+  "issue_tracker": "https://github.com/ljmerza/soil-temp/issues",
+  "requirements": [],
+  "version": "0.2.0"
 }
