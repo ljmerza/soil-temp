@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ljmerza/misc-actions/.github/workflows/ha-integration-ci.yml@v2
+    with:
+      # No tests yet, so pytest is skipped.
+      test-matrix: "[]"
+      # No brand icon yet (custom_components/soil_temp/brand/).
+      hacs-ignore: brands
+      ruff: true
+      ruff-version: "0.15.10"
+    secrets: inherit
